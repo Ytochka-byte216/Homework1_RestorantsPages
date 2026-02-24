@@ -1,0 +1,13 @@
+﻿@page
+@model WebApplication2.Pages.TextModel
+@{
+    Random rnd = new();
+    string[] quotes = [
+                "Что бы  не случилось помни одну фразу - посуду после гречки нужно мыть сразу Девид Стэтхем",
+                "Ничто не истинно - все дозволено Дезмонд Майлз"
+            ];
+}
+<h1>Цитаты великих людей</h1>
+<p>
+    @quotes[rnd.Next(0,quotes.Length)]
+</p>

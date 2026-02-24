@@ -1,0 +1,97 @@
+﻿@page
+@model WebApplication2.Pages.RestaurantsModel
+@{
+    ViewData["Title"] = "Наши рестораны";
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/restaurants.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <h1>Наши рестораны</h1>
+        <p>Выберите ресторан рядом с вами</p>
+    </header>
+
+    <div class="container">
+        <!-- Статистика -->
+        <div class="stats">
+            <p>Всего ресторанов: <strong>@Model.Restaurants.Count</strong></p>
+            <p>Средний рейтинг: <strong>@Model.AverageRating.ToString("F1") ⭐</strong></p>
+        </div>
+
+        <!-- Список ресторанов в виде карточек -->
+        <div class="restaurants-grid">
+            @foreach (var restaurant in Model.Restaurants)
+            {
+                <div class="restaurant-card">
+                    @if (!string.IsNullOrEmpty(restaurant.ImageUrl))
+                    {
+                        <img src="@restaurant.ImageUrl" alt="@restaurant.Name" class="restaurant-image">
+                    }
+                    else
+                    {
+                        <div class="restaurant-image-placeholder"></div>
+                    }
+
+                    <div class="restaurant-info">
+                        <h3>@restaurant.Name</h3>
+                        <p class="cuisine">@restaurant.Cuisine</p>
+
+                        <div class="rating">
+                            Рейтинг:
+                            @for (int i = 0; i < 5; i++)
+                            {
+                                if (i < Math.Floor(restaurant.Rating))
+                                {
+                                    <span class="star filled">★</span>
+                                }
+                                else if (i < restaurant.Rating && restaurant.Rating % 1 != 0)
+                                {
+                                    <span class="star half">½</span>
+                                }
+                                else
+                                {
+                                    <span class="star">☆</span>
+                                }
+                            }
+                            <span class="rating-value">(@restaurant.Rating.ToString("F1"))</span>
+                        </div>
+
+                        <p class="address"> @restaurant.Address</p>
+                        <p class="phone"> @restaurant.Phone</p>
+
+                        @if (restaurant.IsOpenNow)
+                        {
+                            <span class="status open">Открыто</span>
+                        }
+                        else
+                        {
+                            <span class="status closed">Закрыто</span>
+                        }
+
+                        <p class="hours"> @restaurant.WorkingHours</p>
+
+                        <div class="tags">
+                            @foreach (var tag in restaurant.Tags)
+                            {
+                                <span class="tag">@tag</span>
+                            }
+                        </div>
+
+                        <a href="/Restaurant/@restaurant.Id" class="details-btn">Подробнее →</a>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+
+    <footer>
+        <p>© @DateTime.Now.Year Сеть ресторанов «Домашний уют»</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+﻿@page
+@model WebApplication2.Pages.RestaurantModel
+@{
+    ViewData["Title"] = "Ресторан";
+}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Домашний уют</title>
+
+    <link rel="stylesheet" href="~/css/restaurant.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <h1>Ресторан «Домашний уют»</h1>
+        <p>Вкусно, как у мамы</p>
+    </header>
+
+    <section class="about">
+        <h2>О нас</h2>
+        <p>Наш ресторан открылся в 2010 году. Мы используем только свежие продукты и готовим с душой. У нас вы можете провести романтический вечер, семейный обед или деловую встречу.</p>
+        <p>Интерьер выполнен в тёплых тонах, чтобы вы чувствовали себя как дома. Приходите, мы вам рады!</p>
+    </section>
+
+    <section class="features">
+        <h2>Почему выбирают нас</h2>
+        <ul>
+            <li>Свежайшие продукты</li>
+            <li>Авторская кухня</li>
+            <li>Уютная атмосфера</li>
+            <li>Живая музыка по пятницам</li>
+        </ul>
+    </section>
+
+    <section class="contact">
+        <h2>Контакты</h2>
+        <p> Адрес: г. Москва, ул. Вкусная, д. 1</p>
+        <p> Телефон: +7 (999) 123-45-67</p>
+        <p> Время работы: Ежедневно с 12:00 до 23:00</p>
+    </section>
+
+    <footer>
+        <p>© @DateTime.Now.Year Ресторан «Домашний уют». Все права защищены.</p>
+    </footer>
+</body>
+</html>
